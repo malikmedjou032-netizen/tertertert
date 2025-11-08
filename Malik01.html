@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accueil - Formulaire Voyage</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* 🌈 Fond animé doux */
+    .background {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(120deg, #00c6ff, #0072ff, #00e6a3);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      z-index: -1;
+    }
+
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Centrage */
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+      gap: 20px;
+    }
+
+    .home-container {
+      text-align: center;
+      color: #fff;
+    }
+
+    /* Titres */
+    .title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      opacity: 0.95;
+    }
+
+    /* Cartes */
+    .cards {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .card {
+      position: relative;
+      width: 280px;
+      height: 350px;
+      border-radius: 20px;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.5s ease, filter 0.5s ease;
+      z-index: 1;
+    }
+
+    /* 🌍 Images nettes et lumineuses */
+    .card[data-form="voyage"]::before {
+      background-image: url('https://c.animaapp.com/mh6mlxschy1pxC/img/rectangle-1.png');
+    }
+
+    .card[data-form="omra"]::before {
+      background-image: url('https://c.animaapp.com/mh6mlxschy1pxC/img/rectangle-3.png');
+    }
+
+    .card[data-form="visa"]::before {
+      background-image: url('https://c.animaapp.com/mh6mlxschy1pxC/img/rectangle-4.png');
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.15));
+      z-index: 2;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Contenu */
+    .card-content {
+      position: absolute;
+      z-index: 3;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 85%;
+      transition: transform 0.4s ease;
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.4em;
+      opacity: 0.95;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 🎇 Effets de survol */
+    .card:hover::before {
+      transform: scale(1.1);
+      filter: brightness(1.15) saturate(1.2);
+    }
+
+    .card:hover::after {
+      opacity: 0.2;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(255, 215, 0, 0.4);
+    }
+
+    .card:hover .card-content {
+      transform: translate(-50%, -10px);
+    }
+
+    /* ======== HEADER LOGO + TITRE ======== */
+    .tines-header {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(120deg, #00c6ff, #0072ff);
+      border-radius: 0 0 50px 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .tines-bg {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 20% 80%, #2af59833, transparent 60%),
+        radial-gradient(circle at 80% 20%, #009efd33, transparent 60%);
+      animation: moveBg 8s infinite alternate ease-in-out;
+      filter: blur(60px);
+    }
+
+    @keyframes moveBg {
+      from {
+        transform: translate(-10%, -10%) scale(1.1);
+      }
+
+      to {
+        transform: translate(10%, 10%) scale(1.2);
+      }
+    }
+
+    .tines-glow {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.15), transparent 70%);
+      filter: blur(100px);
+      animation: pulseGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from {
+        opacity: 0.4;
+        transform: translateX(-50%) scale(1);
+      }
+
+      to {
+        opacity: 0.8;
+        transform: translateX(-50%) scale(1.1);
+      }
+    }
+
+    .tines-container {
+      position: relative;
+      text-align: center;
+      z-index: 10;
+      backdrop-filter: blur(10px) saturate(150%);
+      padding: 20px 40px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .tines-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .tines-logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+      animation: float 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-8px);
+      }
+    }
+
+    .tines-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      animation: glowText 3s ease-in-out infinite alternate;
+    }
+
+    .tines-title span {
+      color: #aaffec;
+    }
+
+    @keyframes glowText {
+      from {
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+      }
+
+      to {
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.9);
+      }
+    }
+
+    .tines-subtitle {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      margin-top: 10px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      animation: fadeInUp 1.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+
+
+</head>
+
+<body>
+  <header class="tines-header">
+    <div class="tines-bg"></div>
+    <div class="tines-glow"></div>
+    <div class="tines-container">
+      <div class="tines-logo-wrap">
+        <img src="file:///C:/Users/ASUS/Downloads/Design%20sans%20titre%20(1).png" alt="TINES Voyages" class="tines-logo" />
+        <h1 class="tines-title">TINES <span>Voyages</span></h1>
+      </div>
+      <p class="tines-subtitle">Explorez, rêvez, voyagez 🌍</p>
+    </div>
+  </header>
+
+  <div class="background"></div>
+
+  <div class="wrapper">
+    <div class="home-container">
+      <h1 class="title">Nous réalisons vos rêves quelle que soit votre destination 🌍</h1>
+      <p class="subtitle">Choisissez une catégorie pour commencer :</p>
+
+      <div href="malik123.html" class="cards">
+        <div class="card" data-form="voyage" onclick="window.location.href='malik123.html'">
+          <div class="card-content">
+            <h2>Voyage</h2>
+            <p>Explorez le monde avec nos offres exclusives et sur mesure.</p>
+          </div>
+        </div>
+
+        <div class="card" data-form="omra" onclick="window.location.href='malik123.html'">
+          <div class="card-content">
+            <h2>Omra</h2>
+            <p>Organisez votre Omra avec sérénité et accompagnement complet.</p>
+          </div>
+        </div>
+
+        <div class="card" data-form="visa" onclick="window.location.href='malik123.html'">
+          <div class="card-content">
+            <h2>Visa</h2>
+            <p>Demandez votre visa rapidement et sans stress grâce à notre service.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
